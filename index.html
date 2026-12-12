@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GEAR LAB // 5만 원 이하 고폴링레이트(4K~8K) 마우스 10종 비교</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
+                        mono: ['Inter', 'monospace'],
+                    },
+                    colors: {
+                        cyber: {
+                            bg: '#07090e',
+                            card: '#0f131d',
+                            cardHover: '#151b29',
+                            border: '#1e2638',
+                            cyan: '#00f0ff',
+                            purple: '#9d4edd',
+                            emerald: '#10b981',
+                            amber: '#f59e0b',
+                            rose: '#f43f5e'
+                        }
+                    },
+                    boxShadow: {
+                        'neon-cyan': '0 0 20px rgba(0, 240, 255, 0.25)',
+                        'neon-purple': '0 0 20px rgba(157, 78, 221, 0.25)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #07090e;
+            color: #e2e8f0;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(0, 240, 255, 0.06) 0%, transparent 35%),
+                radial-gradient(circle at 85% 25%, rgba(157, 78, 221, 0.07) 0%, transparent 40%);
+            background-attachment: fixed;
+        }
+        /* 커스텀 스크롤바 */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #07090e;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e2638;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00f0ff;
+        }
+        .glass-panel {
+            background: rgba(15, 19, 29, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(30, 38, 56, 0.9);
+        }
+        .neon-border-active {
+            border-color: #00f0ff !important;
+            box-shadow: 0 0 18px rgba(0, 240, 255, 0.22);
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-32 antialiased selection:bg-cyan-500 selection:text-slate-950">
+
+    <!-- 상단 네비게이션 / 헤더 -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-purple-600 flex items-center justify-center shadow-neon-cyan shrink-0">
+                    <svg class="w-6 h-6 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-mono font-bold tracking-widest uppercase text-cyan-400 bg-cyan-950/60 border border-cyan-500/30 px-2 py-0.5 rounded-full">GEAR LAB // 2026</span>
+                        <span class="text-xs text-slate-400 hidden md:inline">예산 50,000원 이하 · 2000Hz~8000Hz 특집</span>
+                    </div>
+                    <h1 class="text-lg sm:text-xl font-black tracking-tight text-white mt-0.5">
+                        가성비 고폴링레이트 마우스 10종 비교
+                    </h1>
+                </div>
+            </div>
+
+            <!-- 상단 액션 버튼 그룹 -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="openQuizModal()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-extrabold text-sm transition-all shadow-neon-cyan cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>
+                    </svg>
+                    <span>내 손 맞춤 추천 퀴즈</span>
+                </button>
+                <button onclick="toggleTrapBanner()" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/40 text-amber-300 font-bold text-sm transition-all cursor-pointer">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/>
+                    </svg>
+                    <span class="hidden sm:inline">구매 전 함정 체크</span>
+                    <span class="sm:hidden">주의사항</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
+
+        <!-- 구매 전 함정 체크리스트 (접이식 배너) -->
+        <section id="trapBanner" class="glass-panel rounded-2xl border border-amber-500/40 bg-gradient-to-r from-amber-950/30 via-slate-900/90 to-slate-900/90 p-5 transition-all">
+            <div class="flex items-start justify-between gap-4 mb-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 font-mono text-xs font-extrabold border border-amber-500/30">CHECKLIST</span>
+                    <h2 class="text-base sm:text-lg font-extrabold text-amber-200">5만 원 이하 고폴링레이트 마우스 구매 전 필수 함정 체크</h2>
+                </div>
+                <button onclick="toggleTrapBanner()" class="text-slate-400 hover:text-white p-1 rounded-lg" title="닫기">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-sm">
+                <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800">
+                    <div class="font-bold text-amber-300 mb-1">1. 일반판 vs Pro / Ultra 옵션 함정</div>
+                    <p class="text-slate-300 text-xs leading-relaxed">
+                        <span class="text-white font-semibold">Attack Shark X3(일반)</span>나 <span class="text-white font-semibold">MCHOSE G3(일반)</span>처럼 하위 트림은 센서가 PAW3311이거나 <span class="text-rose-400 font-bold">1000Hz로 제한</span>됩니다. 반드시 모델명 뒤 <span class="text-cyan-300 font-bold">Pro / Max / Ultra / 4K / 8K</span> 표기를 확인하세요.
+                    </p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800">
+                    <div class="font-bold text-cyan-300 mb-1">2. 8K/4K 동글 기본 동봉 여부</div>
+                    <p class="text-slate-300 text-xs leading-relaxed">
+                        구형 VXE R1 시리즈처럼 8K 동글을 별도(약 1.2만 원) 구매해야 하면 5만 원 예산을 넘깁니다. 본 리스트는 <span class="text-emerald-400 font-bold">고폴링 수신기(또는 충전독)가 기본 포함된 구성</span> 기준으로 엄선했습니다.
+                    </p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800">
+                    <div class="font-bold text-purple-300 mb-1">3. CPU 점유율 및 배터리 관리 팁</div>
+                    <p class="text-slate-300 text-xs leading-relaxed">
+                        8000Hz는 1000Hz 대비 CPU 부하가 높고 배터리가 빠르게 닳습니다. 웹/전용 드라이버에서 평소엔 <span class="text-white font-semibold">2000Hz~4000Hz</span>로 세팅해 쓰면 프레임 드랍 없이 쾌적합니다.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 요약 스탯 대시보드 (4개 KPI 카드) -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div class="glass-panel rounded-2xl p-4 border border-slate-800/90">
+                <div class="text-xs text-slate-400 font-medium">비교 대상 모델</div>
+                <div class="mt-1 flex items-baseline gap-2">
+                    <span class="text-2xl sm:text-3xl font-black font-mono text-white" id="statCount">10</span>
+                    <span class="text-xs font-bold text-cyan-400">종 엄선 (전부 5만 원 이하)</span>
+                </div>
+            </div>
+            <div class="glass-panel rounded-2xl p-4 border border-slate-800/90">
+                <div class="text-xs text-slate-400 font-medium">최고 폴링레이트 지원</div>
+                <div class="mt-1 flex items-baseline gap-2">
+                    <span class="text-2xl sm:text-3xl font-black font-mono text-cyan-400">8000Hz</span>
+                    <span class="text-xs font-bold text-slate-400">0.125ms 응답속도</span>
+                </div>
+            </div>
+            <div class="glass-panel rounded-2xl p-4 border border-slate-800/90">
+                <div class="text-xs text-slate-400 font-medium">최경량 무게 타이틀</div>
+                <div class="mt-1 flex items-baseline gap-2">
+                    <span class="text-2xl sm:text-3xl font-black font-mono text-emerald-400">36g</span>
+                    <span class="text-xs font-bold text-slate-400">VXE MAD R</span>
+                </div>
+            </div>
+            <div class="glass-panel rounded-2xl p-4 border border-slate-800/90">
+                <div class="text-xs text-slate-400 font-medium">최대 배터리 타이틀</div>
+                <div class="mt-1 flex items-baseline gap-2">
+                    <span class="text-2xl sm:text-3xl font-black font-mono text-purple-400">800mAh</span>
+                    <span class="text-xs font-bold text-slate-400">VGN F2 Pro Max</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 컨트롤 패널: 검색, 필터 칩, 정렬 -->
+        <section class="glass-panel rounded-2xl p-4 sm:p-5 space-y-4">
+            <div class="flex flex-col lg:flex-row gap-3 justify-between">
+                <!-- 검색창 -->
+                <div class="relative flex-1">
+                    <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+                    </svg>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="모델명, 브랜드(VGN, 마이콩, 공격상어, 지클릭커, 다얼유, 아자즈, 제닉스) 또는 특징 검색..."
+                        class="w-full pl-11 pr-4 py-2.5 rounded-xl bg-slate-950/90 border border-slate-800 focus:border-cyan-400 focus:outline-none text-sm text-white placeholder-slate-500 transition-colors"
+                    >
+                </div>
+
+                <!-- 쉘 모양 필터 & 정렬 드롭다운 -->
+                <div class="flex flex-wrap sm:flex-nowrap gap-2.5">
+                    <select id="shellFilter" class="flex-1 sm:w-44 px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-slate-800 focus:border-cyan-400 focus:outline-none text-sm text-slate-200 font-medium cursor-pointer">
+                        <option value="all">모든 쉘 형태 (10)</option>
+                        <option value="symmetric">대칭형 (지슈라/바이퍼류)</option>
+                        <option value="egg">계란형 대칭 (G304/G1류)</option>
+                    </select>
+
+                    <select id="sortSelect" class="flex-1 sm:w-44 px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-slate-800 focus:border-cyan-400 focus:outline-none text-sm text-cyan-300 font-bold cursor-pointer">
+                        <option value="recommended">정렬: 에디터 추천순</option>
+                        <option value="weightAsc">정렬: 가벼운 무게순</option>
+                        <option value="priceAsc">정렬: 낮은 가격순</option>
+                        <option value="batteryDesc">정렬: 배터리 용량순</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 퀵 필터 버튼 그룹 -->
+            <div class="flex flex-wrap items-center gap-2 pt-1" id="quickFilters">
+                <button data-filter="all" class="filter-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all cursor-pointer bg-cyan-500/20 border-cyan-400 text-cyan-300 shadow-neon-cyan">
+                    전체 보기 (10)
+                </button>
+                <button data-filter="8k" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-800 bg-slate-950/70 text-slate-300 hover:border-slate-600 transition-all cursor-pointer">
+                    ⚡ 8000Hz 지원 (8)
+                </button>
+                <button data-filter="ultralight" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-800 bg-slate-950/70 text-slate-300 hover:border-slate-600 transition-all cursor-pointer">
+                    🪶 40g대 이하 초경량 (5)
+                </button>
+                <button data-filter="dock" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-800 bg-slate-950/70 text-slate-300 hover:border-slate-600 transition-all cursor-pointer">
+                    🔋 충전독 / 무선충전 (2)
+                </button>
+                <button data-filter="domestic" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-800 bg-slate-950/70 text-slate-300 hover:border-slate-600 transition-all cursor-pointer">
+                    🇰🇷 국내정발 AS (3)
+                </button>
+            </div>
+        </section>
+
+        <!-- 마우스 카드 그리드 -->
+        <section id="mouseGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- 자바스크립트로 카드 렌더링 -->
+        </section>
+
+        <!-- 검색 결과 없음 안내 -->
+        <div id="emptyState" class="hidden glass-panel rounded-2xl p-12 text-center space-y-3">
+            <div class="text-4xl">🔍</div>
+            <h3 class="text-lg font-bold text-white">조건에 일치하는 마우스가 없습니다</h3>
+            <p class="text-sm text-slate-400">검색어를 지우거나 다른 필터 조건을 선택해 보세요.</p>
+            <button onclick="resetFilters()" class="mt-2 px-4 py-2 rounded-xl bg-cyan-500 text-slate-950 font-bold text-sm hover:bg-cyan-400 transition-colors cursor-pointer">
+                필터 초기화
+            </button>
+        </div>
+    </main>
+
+    <!-- 하단 플로팅 VS 비교 바 -->
+    <div id="compareBar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[95%] max-w-4xl glass-panel rounded-2xl border border-cyan-500/50 shadow-2xl shadow-cyan-950/50 p-3.5 sm:px-6 transition-all duration-300 translate-y-32 opacity-0 pointer-events-none">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3 w-full sm:w-auto overflow-x-auto pb-1 sm:pb-0">
+                <span class="text-xs font-mono font-bold text-cyan-400 uppercase shrink-0">VS 비교함 (<span id="compareCount">0</span>/3)</span>
+                <div id="compareChips" class="flex items-center gap-2">
+                    <!-- 선택된 마우스 칩 -->
+                </div>
+            </div>
+            <div class="flex items-center gap-2 w-full sm:w-auto justify-end shrink-0">
+                <button onclick="clearCompare()" class="px-3 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white bg-slate-900 border border-slate-800 cursor-pointer">
+                    비우기
+                </button>
+                <button onclick="openCompareModal()" class="flex-1 sm:flex-none px-5 py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-purple-500 hover:from-cyan-300 hover:to-purple-400 text-slate-950 font-black text-xs sm:text-sm shadow-neon-cyan cursor-pointer">
+                    스펙 정밀 비교하기 →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 토스트 메시지 박스 (alert 대체) -->
+    <div id="toastBox" class="fixed top-20 right-4 z-50 px-4 py-3 rounded-xl bg-slate-900 border border-cyan-400 text-cyan-200 text-sm font-bold shadow-neon-cyan transition-all duration-300 opacity-0 translate-y-2 pointer-events-none">
+        알림 메시지
+    </div>
+
+    <!-- 모달 1: VS 정밀 비교 모달 -->
+    <div id="compareModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-6">
+        <div class="glass-panel rounded-3xl border border-slate-700 w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+            <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-950/60">
+                <div class="flex items-center gap-2.5">
+                    <span class="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 font-mono text-xs font-extrabold">HEAD-TO-HEAD</span>
+                    <h3 class="text-lg font-black text-white">선택 모델 1:1 스펙 정밀 비교</h3>
+                </div>
+                <button onclick="closeCompareModal()" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div id="compareTableContainer" class="p-4 sm:p-6 overflow-auto">
+                <!-- 동적 비교 테이블 생성 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 모달 2: 내 손/취향 맞춤 추천 퀴즈 모달 -->
+    <div id="quizModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-6">
+        <div class="glass-panel rounded-3xl border border-cyan-500/40 w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden shadow-neon-cyan">
+            <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-950/70">
+                <div class="flex items-center gap-2">
+                    <span class="text-cyan-400 font-mono text-xs font-bold">AI GEAR MATCHER</span>
+                    <h3 class="text-lg font-black text-white">30초 맞춤 고폴링 마우스 추천</h3>
+                </div>
+                <button onclick="closeQuizModal()" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div id="quizBody" class="p-6 overflow-y-auto space-y-6">
+                <!-- 동적 퀴즈 질문 및 결과 -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * 5만 원 이하 고폴링레이트(2000Hz~8000Hz) 게이밍 마우스 10종 데이터베이스
+         * 사용자가 앞서 언급한 7종 + 검증된 가성비 3종(AJAZZ AJ159 PRO, 제닉스 타이탄 GT 8K, Attack Shark R6 분리 수록)
+         */
+        const MICE_DATA = [
+            {
+                id: 'vgn-f2-pro-max',
+                rank: 1,
+                brand: 'VGN (잠자리)',
+                name: 'VGN F2 Pro Max',
+                pollingText: '8000Hz',
+                pollingHz: 8000,
+                is8k: true,
+                sensor: 'PAW3395',
+                weight: 55,
+                battery: 800,
+                batteryText: '800mAh (초대용량)',
+                price: 45000,
+                priceText: '약 45,000원',
+                shellType: 'symmetric',
+                shellLabel: '중형 대칭형 (올라운더)',
+                dimensions: '122.4 × 63.8 × 38.5mm',
+                connection: '유·무선 (8K 나노 수신기 기본 포함)',
+                domesticAS: true,
+                hasDock: false,
+                ultralight: false,
+                badge: '종합 밸런스 1티어',
+                badgeColor: 'cyan',
+                summary: '8K 나노 수신기 기본 동봉에 800mAh 괴물 배터리를 탑재해 고폴링레이트 사용 시 배터리 광탈 걱정을 없앤 완성형 모델.',
+                pros: ['8K 수신기 기본 포함', '800mAh 동급 최대 배터리', '국내 정발 및 웹 드라이버'],
+                cons: ['55g으로 초경량(30g대) 대비 묵직함']
+            },
+            {
+                id: 'gclicker-sp199',
+                rank: 2,
+                brand: '지클릭커',
+                name: '슈퍼히어로 SP199 MASTER',
+                pollingText: '8000Hz',
+                pollingHz: 8000,
+                is8k: true,
+                sensor: 'PAW3395',
+                weight: 48,
+                battery: 300,
+                batteryText: '300mAh + Qi 무선충전',
+                price: 36000,
+                priceText: '약 36,000원',
+                shellType: 'symmetric',
+                shellLabel: '중소형 대칭형',
+                dimensions: '119.5 × 62.0 × 38.0mm',
+                connection: '유·무선 (8K 수신기 포함)',
+                domesticAS: true,
+                hasDock: true,
+                ultralight: true,
+                badge: '국내정발 초가성비',
+                badgeColor: 'emerald',
+                summary: '3만 원 중반대에 48g 초경량, 8000Hz 폴링레이트, Qi 무선 충전과 국내 정식 AS까지 모두 챙긴 가성비 끝판왕.',
+                pros: ['3만 원 중반대 압도적 가성비', '48g 초경량 & Qi 무선충전', '국내 정발 1년 무상 AS'],
+                cons: ['8K 연속 사용 시 배터리 소모 빠름']
+            },
+            {
+                id: 'vxe-mad-r',
+                rank: 3,
+                brand: 'VXE (ATK)',
+                name: 'VXE MAD R',
+                pollingText: '8000Hz',
+                pollingHz: 8000,
+                is8k: true,
+                sensor: 'PAW3395',
+                weight: 36,
+                battery: 200,
+                batteryText: '200mAh (초경량화)',
+                price: 47000,
+                priceText: '약 47,000원',
+                shellType: 'symmetric',
+                shellLabel: '대칭형 (R1 쉘 계승)',
+                dimensions: '120.1 × 63.2 × 38.1mm',
+                connection: '유·무선 (8K 수신기 기본 포함)',
+                domesticAS: false,
+                hasDock: false,
+                ultralight: true,
+                badge: '36g 극단적 초경량',
+                badgeColor: 'purple',
+                summary: '타공 없이 36g이라는 경이로운 무게를 구현하면서 8K 동글을 기본 제공하는 FPS 에임 특화 초경량 마우스.',
+                pros: ['리스트 최경량 36g 무게', '8K 수신기 기본 동봉', '코팅 마감 및 웹 드라이버 우수'],
+                cons: ['200mAh 소용량 배터리로 잦은 충전 필요']
+            },
+            {
+                id: 'mchose-l7-pro',
+                rank: 4,
+                brand: '마이콩 (MCHOSE)',
+                name: 'MCHOSE L7 Pro',
+                pollingText: '8000Hz',
+                pollingHz: 8000,
+                is8k: true,
+                sensor: 'PAW3395',
+                weight: 39,
+                battery: 250,
+                batteryText: '250mAh',
+                price: 49000,
+                priceText: '약 49,000원',
+                shellType: 'symmetric',
+                shellLabel: '소형 대칭형 (클로/핑거팁)',
+                dimensions: '115.6 × 60.6 × 36.0mm',
+                connection: '유·무선 (8K 수신기 기본 포함)',
+                domesticAS: false,
+                hasDock: false,
+                ultralight: true,
+                badge: '작은 손·클로 그립 종결',
+                badgeColor: 'cyan',
+                summary: '39g 초경량 바디에 뒷부분 험프가 살아있는 소형 대칭형 쉘로 F1~F9 작은 손이나 클로·핑거팁 유저에게 극찬받는 모델.',
+                pros: ['39g 초경량 & 탄탄한 쉘 강성', '작은 손에 완벽한 그립감', '8K 동글 기본 포함'],
+                cons: ['손이 큰 팜그립 유저에게는 작음']
+            },
+            {
+                id: 'mchose-g3-ultra',
+                rank: 5,
+                brand: '마이콩 (MCHOSE)',
+                name: 'MCHOSE G3 Ultra',
+                pollingText: '8000Hz',
+                pollingHz: 8000,
+                is8k: true,
+                sensor: 'PAW3395',
+                weight: 64,
+                battery: 500,
+                batteryText: '500mAh (장시간)',
+                price: 42000,
+                priceText: '약 42,000원',
+                shellType: 'egg',
+                shellLabel: '계란형 대칭 (G304 / G1 쉘)',
+                dimensions: '116.5 × 62.9 × 38.2mm',
+                connection: '유·무선 (8K 수신기 포함)',
+                domesticAS: false,
+                hasDock: false,
+                ultralight: false,
+                badge: 'G304 완벽 상위호환',
+                badgeColor: 'amber',
+                summary: '국민 마우스 로지텍 G304·G102의 계란형 쉘을 그대로 복각하면서 64g 감량과 PAW3395·8000Hz 스펙을 얹은 유일무이 대안.',
+                pros: ['G304 유저 적응 0초 쉘', '500mAh 넉넉한 배터리', '8000Hz 지원 및 높은 완성도'],
+                cons: ['일반 G3(1K/3311)와 옵션 혼동 주의']
+            },
+            {
+                id: 'ajazz-aj159-pro',
+                rank: 6,
+                brand: '아자즈 (AJAZZ)',
+                name: 'AJAZZ AJ159 PRO',
+                pollingText: '8000Hz',
+                pollingHz: 8000,
+                is8k: true,
+                sensor: 'PAW3395',
+                weight: 56,
+                battery: 400,
+                batteryText: '400mAh + 마그네틱 독',
+                price: 39000,
+                priceText: '약 39,000원',
+                shellType: 'symmetric',
+                shellLabel: '중소형 대칭형 (허리 잘록함)',
+                dimensions: '118.1 × 63.1 × 37.7mm',
+                connection: '유·무선 (8K 내장 마그네틱 충전독)',
+                domesticAS: false,
+                hasDock: true,
+                ultralight: false,
+                badge: '8K 충전독 기본 포함',
+                badgeColor: 'purple',
+                summary: '3만 원대 가격에 8000Hz 리시버가 내장된 RGB 마그네틱 충전독을 기본 제공해 책상 위 편의성과 감성을 모두 잡은 모델.',
+                pros: ['8K 수신기 겸용 충전독 기본 제공', '3만 원대 후반 뛰어난 가격경쟁력', '400mAh 준수한 배터리'],
+                cons: ['56g 표준 무게감']
+            },
+            {
+                id: 'attack-shark-r6',
+                rank: 7,
+                brand: '공격상어 (Attack Shark)',
+                name: 'Attack Shark R6',
+                pollingText: '8000Hz',
+                pollingHz: 8000,
+                is8k: true,
+                sensor: 'PAW3950',
+                weight: 39,
+                battery: 250,
+                batteryText: '250mAh',
+                price: 46000,
+                priceText: '약 46,000원',
+                shellType: 'symmetric',
+                shellLabel: '중소형 대칭형',
+                dimensions: '118.0 × 61.0 × 38.0mm',
+                connection: '유·무선 (8K 수신기 기본 포함)',
+                domesticAS: false,
+                hasDock: false,
+                ultralight: true,
+                badge: '플래그십 PAW3950 탑재',
+                badgeColor: 'rose',
+                summary: '5만 원 이하 예산에서 차세대 플래그십 센서 PAW3950과 39g 초경량, 무선 8000Hz를 동시에 누릴 수 있는 스펙 깡패.',
+                pros: ['최신 PAW3950 센서 탑재', '39g 초경량 바디 + 8K 동글', '유리패드 트래킹 성능 우수'],
+                cons: ['직구 특성상 뽑기운(QC) 편차 존재']
+            },
+            {
+                id: 'attack-shark-x3-pro',
+                rank: 8,
+                brand: '공격상어 (Attack Shark)',
+                name: 'Attack Shark X3 Pro',
+                pollingText: '4000Hz (유선 8K)',
+                pollingHz: 4000,
+                is8k: false,
+                sensor: 'PAW3395',
+                weight: 49,
+                battery: 300,
+                batteryText: '300mAh',
+                price: 35000,
+                priceText: '약 35,000원',
+                shellType: 'symmetric',
+                shellLabel: '중소형 대칭형 (지슈라 미니류)',
+                dimensions: '118.5 × 61.0 × 39.7mm',
+                connection: '유·무선 (4K 수신기 포함)',
+                domesticAS: false,
+                hasDock: false,
+                ultralight: true,
+                badge: '3만 원대 입문 베스트',
+                badgeColor: 'emerald',
+                summary: '알리익스프레스 초저가 고폴링 대란의 주역. 3만 원 중반대에 49g 무게와 무선 4000Hz(유선 8000Hz)를 지원하는 입문용 베스트셀러.',
+                pros: ['3만 원 중반대 최저가권', '49g 가벼운 무게', '손에 착 감기는 중소형 쉘'],
+                cons: ['무선 최대 4000Hz 제한', '일반 X3(1K)와 반드시 구분 필요']
+            },
+            {
+                id: 'dareu-a950-pro-4k',
+                rank: 9,
+                brand: '다얼유 (Dareu)',
+                name: '다얼유 A950 Pro 4K',
+                pollingText: '4000Hz',
+                pollingHz: 4000,
+                is8k: false,
+                sensor: 'PAW3395',
+                weight: 55,
+                battery: 300,
+                batteryText: '300mAh',
+                price: 48000,
+                priceText: '약 48,000원',
+                shellType: 'symmetric',
+                shellLabel: '중형 대칭형 (지슈라류)',
+                dimensions: '123.0 × 64.0 × 39.0mm',
+                connection: '유·무선 (4K 수신기 포함)',
+                domesticAS: false,
+                hasDock: false,
+                ultralight: false,
+                badge: '검증된 내구성·안정성',
+                badgeColor: 'cyan',
+                summary: '신생 브랜드의 불안정한 펌웨어나 유격이 싫다면 선택할 만한 다얼유의 스테디셀러. 4000Hz 무선 연결 안정성과 클릭감이 탄탄함.',
+                pros: ['안정적인 무선 4K 연결성', '탄탄한 하우징과 카일 흑만자 스위치', '호불호 없는 중형 지슈라급 쉘'],
+                cons: ['최대 4000Hz 지원', '동급 대비 평범한 스펙']
+            },
+            {
+                id: 'xenics-titan-gt-8k',
+                rank: 10,
+                brand: '제닉스 (Xenics)',
+                name: '타이탄 GT 8K (유선)',
+                pollingText: '8000Hz (순정 유선)',
+                pollingHz: 8000,
+                is8k: true,
+                sensor: 'PAW3395',
+                weight: 56.6,
+                battery: 0,
+                batteryText: '유선 전용 (충전 불필요)',
+                price: 39900,
+                priceText: '약 39,900원',
+                shellType: 'symmetric',
+                shellLabel: '중형 대칭형',
+                dimensions: '124.0 × 63.5 × 39.5mm',
+                connection: '초경량 파라코드 유선 전용',
+                domesticAS: true,
+                hasDock: false,
+                ultralight: false,
+                badge: '배터리 걱정 제로 유선 8K',
+                badgeColor: 'amber',
+                summary: '무선 신호 간섭이나 배터리 충전 스트레스를 원천 차단한 순정 유선 8000Hz 마우스. 국내 정발 3만 원 후반대로 8K 입문에 제격.',
+                pros: ['충전·무선 끊김 걱정 없는 리얼 8K', '국내 정식 유통 AS', '유연한 파라코드 케이블'],
+                cons: ['유선 케이블 존재 (번지대 사용 권장)']
+            }
+        ];
+
+        // 상태 관리
+        let state = {
+            search: '',
+            quickFilter: 'all',
+            shellFilter: 'all',
+            sortBy: 'recommended',
+            compareIds: []
+        };
+
+        // 퀴즈 상태
+        let quizState = {
+            step: 0,
+            answers: {}
+        };
+
+        // 초기 렌더링
+        document.addEventListener('DOMContentLoaded', () => {
+            bindEvents();
+            renderGrid();
+        });
+
+        function bindEvents() {
+            document.getElementById('searchInput').addEventListener('input', (e) => {
+                state.search = e.target.value.trim().toLowerCase();
+                renderGrid();
+            });
+
+            document.getElementById('shellFilter').addEventListener('change', (e) => {
+                state.shellFilter = e.target.value;
+                renderGrid();
+            });
+
+            document.getElementById('sortSelect').addEventListener('change', (e) => {
+                state.sortBy = e.target.value;
+                renderGrid();
+            });
+
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-btn').forEach(b => {
+                        b.classList.remove('active', 'bg-cyan-500/20', 'border-cyan-400', 'text-cyan-300', 'shadow-neon-cyan');
+                        b.classList.add('border-slate-800', 'bg-slate-950/70', 'text-slate-300');
+                    });
+                    btn.classList.add('active', 'bg-cyan-500/20', 'border-cyan-400', 'text-cyan-300', 'shadow-neon-cyan');
+                    btn.classList.remove('border-slate-800', 'bg-slate-950/70', 'text-slate-300');
+
+                    state.quickFilter = btn.dataset.filter;
+                    renderGrid();
+                });
+            });
+        }
+
+        function resetFilters() {
+            state.search = '';
+            state.quickFilter = 'all';
+            state.shellFilter = 'all';
+            state.sortBy = 'recommended';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('shellFilter').value = 'all';
+            document.getElementById('sortSelect').value = 'recommended';
+
+            document.querySelectorAll('.filter-btn').forEach((b, idx) => {
+                if (idx === 0) {
+                    b.classList.add('active', 'bg-cyan-500/20', 'border-cyan-400', 'text-cyan-300', 'shadow-neon-cyan');
+                    b.classList.remove('border-slate-800', 'bg-slate-950/70', 'text-slate-300');
+                } else {
+                    b.classList.remove('active', 'bg-cyan-500/20', 'border-cyan-400', 'text-cyan-300', 'shadow-neon-cyan');
+                    b.classList.add('border-slate-800', 'bg-slate-950/70', 'text-slate-300');
+                }
+            });
+            renderGrid();
+        }
+
+        function getFilteredAndSortedMice() {
+            let list = MICE_DATA.filter(m => {
+                // 검색어 필터
+                if (state.search) {
+                    const hay = `${m.brand} ${m.name} ${m.sensor} ${m.shellLabel} ${m.badge} ${m.summary}`.toLowerCase();
+                    if (!hay.includes(state.search)) return false;
+                }
+
+                // 쉘 필터
+                if (state.shellFilter !== 'all' && m.shellType !== state.shellFilter) {
+                    return false;
+                }
+
+                // 퀵 필터
+                if (state.quickFilter === '8k' && !m.is8k) return false;
+                if (state.quickFilter === 'ultralight' && !m.ultralight) return false;
+                if (state.quickFilter === 'dock' && !m.hasDock) return false;
+                if (state.quickFilter === 'domestic' && !m.domesticAS) return false;
+
+                return true;
+            });
+
+            // 정렬
+            list.sort((a, b) => {
+                if (state.sortBy === 'weightAsc') return a.weight - b.weight;
+                if (state.sortBy === 'priceAsc') return a.price - b.price;
+                if (state.sortBy === 'batteryDesc') return b.battery - a.battery;
+                return a.rank - b.rank;
+            });
+
+            return list;
+        }
+
+        function getBadgeStyle(color) {
+            const map = {
+                cyan: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/40',
+                emerald: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40',
+                purple: 'bg-purple-500/15 text-purple-300 border-purple-500/40',
+                amber: 'bg-amber-500/15 text-amber-300 border-amber-500/40',
+                rose: 'bg-rose-500/15 text-rose-300 border-rose-500/40'
+            };
+            return map[color] || map.cyan;
+        }
+
+        function renderGrid() {
+            const grid = document.getElementById('mouseGrid');
+            const empty = document.getElementById('emptyState');
+            const filtered = getFilteredAndSortedMice();
+
+            document.getElementById('statCount').textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(mouse => {
+                const isSelected = state.compareIds.includes(mouse.id);
+                // 무게 게이지 (36g = 100% 가벼움 기준 역산 바)
+                const lightnessPercent = Math.max(25, Math.min(100, Math.round((75 - mouse.weight) / (75 - 36) * 100)));
+                // 배터리 게이지 (800mAh 기준)
+                const batteryPercent = mouse.battery === 0 ? 100 : Math.max(18, Math.round((mouse.battery / 800) * 100));
+
+                return `
+                <article class="glass-panel rounded-2xl p-5 flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 hover:border-slate-600 ${isSelected ? 'neon-border-active' : ''}">
+                    <div>
+                        <!-- 상단 브랜드 및 핵심 배지 -->
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="text-xs font-bold text-slate-400">${mouse.brand}</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${getBadgeStyle(mouse.badgeColor)}">
+                                ${mouse.badge}
+                            </span>
+                        </div>
+
+                        <!-- 제품명 & 가격 -->
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                            <h3 class="text-lg font-black text-white leading-snug">${mouse.name}</h3>
+                            <div class="text-right shrink-0">
+                                <div class="text-base font-black font-mono text-cyan-400">${mouse.priceText}</div>
+                            </div>
+                        </div>
+
+                        <!-- 핵심 스펙 칩 3종 -->
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 font-mono text-xs font-extrabold ${mouse.is8k ? 'text-cyan-300 border-cyan-500/30' : 'text-amber-300'}">
+                                ⚡ ${mouse.pollingText}
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 font-mono text-xs font-bold text-purple-300">
+                                🎯 ${mouse.sensor}
+                            </span>
+                            ${mouse.domesticAS ? `
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-950/60 border border-emerald-500/30 text-xs font-bold text-emerald-300">
+                                🇰🇷 국내정발 AS
+                            </span>` : `
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 text-xs font-medium text-slate-400">
+                                ✈️ 직구 가성비
+                            </span>`}
+                        </div>
+
+                        <!-- 시각적 스펙 게이지 바 (무게 / 배터리) -->
+                        <div class="space-y-2.5 p-3.5 rounded-xl bg-slate-950/80 border border-slate-800/90 mb-4">
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-slate-400 font-medium">무게 (가벼울수록 게이지 상승)</span>
+                                    <span class="font-mono font-extrabold text-white">${mouse.weight}g</span>
+                                </div>
+                                <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-emerald-400 to-cyan-400 rounded-full" style="width: ${lightnessPercent}%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-slate-400 font-medium">배터리 / 전원</span>
+                                    <span class="font-mono font-bold text-slate-200">${mouse.batteryText}</span>
+                                </div>
+                                <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="h-full ${mouse.battery === 0 ? 'bg-amber-400' : 'bg-gradient-to-r from-purple-500 to-pink-500'} rounded-full" style="width: ${batteryPercent}%"></div>
+                                </div>
+                            </div>
+
+                            <div class="pt-1 flex items-center justify-between text-[11px] text-slate-400 border-t border-slate-800/80">
+                                <span>쉘: <strong class="text-slate-200">${mouse.shellLabel}</strong></span>
+                                <span class="font-mono">${mouse.dimensions}</span>
+                            </div>
+                        </div>
+
+                        <!-- 한줄 요약 및 장단점 -->
+                        <p class="text-xs text-slate-300 leading-relaxed mb-3">
+                            ${mouse.summary}
+                        </p>
+                        <div class="space-y-1 text-[11px] mb-4">
+                            <div class="text-emerald-400 font-medium">✓ ${mouse.pros.join(' · ')}</div>
+                            <div class="text-slate-400">△ ${mouse.cons.join(' · ')}</div>
+                        </div>
+                    </div>
+
+                    <!-- 하단 연결방식 안내 및 VS 비교 담기 버튼 -->
+                    <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
+                        <span class="text-[11px] text-slate-400 truncate" title="${mouse.connection}">
+                            🔌 ${mouse.connection}
+                        </span>
+                        <button 
+                            onclick="toggleCompare('${mouse.id}')"
+                            class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer flex items-center gap-1.5 ${
+                                isSelected 
+                                ? 'bg-cyan-400 text-slate-950 shadow-neon-cyan' 
+                                : 'bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-cyan-500/40'
+                            }"
+                        >
+                            <span>${isSelected ? '✓ 비교함 담김' : '+ VS 비교 담기'}</span>
+                        </button>
+                    </div>
+                </article>
+                `;
+            }).join('');
+        }
+
+        // VS 비교함 토글
+        function toggleCompare(id) {
+            const idx = state.compareIds.indexOf(id);
+            if (idx > -1) {
+                state.compareIds.splice(idx, 1);
+            } else {
+                if (state.compareIds.length >= 3) {
+                    showToast('최대 3개 모델까지 동시에 비교할 수 있습니다.');
+                    return;
+                }
+                state.compareIds.push(id);
+            }
+            updateCompareBar();
+            renderGrid();
+        }
+
+        function clearCompare() {
+            state.compareIds = [];
+            updateCompareBar();
+            renderGrid();
+        }
+
+        function updateCompareBar() {
+            const bar = document.getElementById('compareBar');
+            const countEl = document.getElementById('compareCount');
+            const chipsEl = document.getElementById('compareChips');
+
+            countEl.textContent = state.compareIds.length;
+
+            if (state.compareIds.length === 0) {
+                bar.classList.add('translate-y-32', 'opacity-0', 'pointer-events-none');
+                return;
+            }
+
+            bar.classList.remove('translate-y-32', 'opacity-0', 'pointer-events-none');
+
+            chipsEl.innerHTML = state.compareIds.map(id => {
+                const m = MICE_DATA.find(item => item.id === id);
+                return `
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-cyan-500/40 text-xs font-bold text-white whitespace-nowrap">
+                        ${m.name}
+                        <button onclick="toggleCompare('${m.id}')" class="text-slate-400 hover:text-rose-400 ml-1 cursor-pointer">×</button>
+                    </span>
+                `;
+            }).join('');
+        }
+
+        // VS 정밀 비교 모달
+        function openCompareModal() {
+            if (state.compareIds.length < 2) {
+                showToast('비교할 마우스를 2개 이상 선택해 주세요!');
+                return;
+            }
+
+            const selected = state.compareIds.map(id => MICE_DATA.find(m => m.id === id));
+            const minWeight = Math.min(...selected.map(m => m.weight));
+            const minPrice = Math.min(...selected.map(m => m.price));
+            const maxBattery = Math.max(...selected.map(m => m.battery));
+
+            const container = document.getElementById('compareTableContainer');
+            container.innerHTML = `
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[600px]">
+                        <thead>
+                            <tr class="border-b border-slate-800">
+                                <th class="p-3.5 text-xs font-mono text-slate-400 w-36">비교 항목</th>
+                                ${selected.map(m => `
+                                    <th class="p-3.5 align-top">
+                                        <div class="text-xs text-cyan-400 font-bold mb-1">${m.brand}</div>
+                                        <div class="text-base sm:text-lg font-black text-white">${m.name}</div>
+                                        <span class="inline-block mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${getBadgeStyle(m.badgeColor)}">${m.badge}</span>
+                                    </th>
+                                `).join('')}
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800/70 text-sm">
+                            <tr>
+                                <td class="p-3.5 font-bold text-slate-400">예상 가격대</td>
+                                ${selected.map(m => `
+                                    <td class="p-3.5 font-mono font-black text-base ${m.price === minPrice ? 'text-emerald-400' : 'text-white'}">
+                                        ${m.priceText} ${m.price === minPrice ? '<span class="text-[11px] bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded ml-1">최저가</span>' : ''}
+                                    </td>
+                                `).join('')}
+                            </tr>
+                            <tr>
+                                <td class="p-3.5 font-bold text-slate-400">최대 폴링레이트</td>
+                                ${selected.map(m => `
+                                    <td class="p-3.5 font-mono font-extrabold ${m.is8k ? 'text-cyan-300' : 'text-amber-300'}">
+                                        ${m.pollingText}
+                                    </td>
+                                `).join('')}
+                            </tr>
+                            <tr>
+                                <td class="p-3.5 font-bold text-slate-400">무게 (실측 기준)</td>
+                                ${selected.map(m => `
+                                    <td class="p-3.5 font-mono font-black text-base ${m.weight === minWeight ? 'text-cyan-400' : 'text-white'}">
+                                        ${m.weight}g ${m.weight === minWeight ? '<span class="text-[11px] bg-cyan-500/20 text-cyan-300 px-1.5 py-0.5 rounded ml-1">최경량</span>' : ''}
+                                    </td>
+                                `).join('')}
+                            </tr>
+                            <tr>
+                                <td class="p-3.5 font-bold text-slate-400">탑재 센서</td>
+                                ${selected.map(m => `
+                                    <td class="p-3.5 font-mono font-bold text-purple-300">${m.sensor}</td>
+                                `).join('')}
+                            </tr>
+                            <tr>
+                                <td class="p-3.5 font-bold text-slate-400">배터리 / 충전</td>
+                                ${selected.map(m => `
+                                    <td class="p-3.5 font-semibold ${m.battery === maxBattery && maxBattery > 0 ? 'text-purple-300' : 'text-slate-200'}">
+                                        ${m.batteryText}
+                                    </td>
+                                `).join('')}
+                            </tr>
+                            <tr>
+                                <td class="p-3.5 font-bold text-slate-400">쉘 형태 / 크기</td>
+                                ${selected.map(m => `
+                                    <td class="p-3.5">
+                                        <div class="font-bold text-white">${m.shellLabel}</div>
+                                        <div class="text-xs font-mono text-slate-400 mt-0.5">${m.dimensions}</div>
+                                    </td>
+                                `).join('')}
+                            </tr>
+                            <tr>
+                                <td class="p-3.5 font-bold text-slate-400">동글 및 AS</td>
+                                ${selected.map(m => `
+                                    <td class="p-3.5 text-xs space-y-1">
+                                        <div class="text-slate-200">${m.connection}</div>
+                                        <div class="${m.domesticAS ? 'text-emerald-400 font-bold' : 'text-slate-400'}">
+                                            ${m.domesticAS ? '🇰🇷 국내 정발 AS 지원' : '✈️ 해외 직구 구매'}
+                                        </div>
+                                    </td>
+                                `).join('')}
+                            </tr>
+                            <tr>
+                                <td class="p-3.5 font-bold text-slate-400 align-top">핵심 추천 포인트</td>
+                                ${selected.map(m => `
+                                    <td class="p-3.5 text-xs text-slate-300 leading-relaxed align-top">
+                                        ${m.summary}
+                                    </td>
+                                `).join('')}
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            `;
+
+            const modal = document.getElementById('compareModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCompareModal() {
+            const modal = document.getElementById('compareModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 내 손/취향 맞춤 추천 퀴즈
+        const QUIZ_QUESTIONS = [
+            {
+                key: 'grip',
+                title: 'Q1. 평소 선호하는 그립감과 손 크기는 어떤가요?',
+                options: [
+                    { value: 'small', label: '손이 작거나 클로·핑거팁 그립 선호', desc: '가볍고 날렵하게 손가락으로 컨트롤하고 싶어요' },
+                    { value: 'medium', label: '표준 대칭형 쉘 선호 (지슈라·바이퍼 스타일)', desc: '가장 무난하고 호불호 없는 올라운더 그립이 좋아요' },
+                    { value: 'egg', label: '로지텍 G304 / G102 같은 계란형 쉘 선호', desc: '기존 G304 그립감을 그대로 유지하면서 스펙만 업그레이드하고 싶어요' }
+                ]
+            },
+            {
+                key: 'priority',
+                title: 'Q2. 마우스를 고를 때 가장 양보할 수 없는 1순위는?',
+                options: [
+                    { value: 'light', label: '무조건 가벼운 초경량 (30g~40g대)', desc: '손목 부담을 줄이고 빠른 플릭샷 에임을 원해요' },
+                    { value: 'battery', label: '넉넉한 배터리 또는 충전독/무선충전 편의성', desc: '8K를 쓰면서도 충전 스트레스 없이 편하게 쓰고 싶어요' },
+                    { value: 'price_as', label: '3만 원대 극강의 가성비 또는 국내 정발 AS', desc: '예산을 아끼거나 고장 시 국내에서 편하게 AS 받고 싶어요' }
+                ]
+            },
+            {
+                key: 'connection',
+                title: 'Q3. 유선/무선 연결 방식 중 선호하는 쪽은?',
+                options: [
+                    { value: 'wireless8k', label: '무선 8000Hz (8K 동글 기본 포함)', desc: '선 걸림 없는 완전 무선에 최고 스펙을 원해요' },
+                    { value: 'any_stable', label: '유선 8K 또는 안정적인 무선 4K도 OK', desc: '유선도 상관없거나 4000Hz 정도면 충분해요' }
+                ]
+            }
+        ];
+
+        function openQuizModal() {
+            quizState = { step: 0, answers: {} };
+            renderQuiz();
+            const modal = document.getElementById('quizModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeQuizModal() {
+            const modal = document.getElementById('quizModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function selectQuizOption(key, value) {
+            quizState.answers[key] = value;
+            quizState.step++;
+            renderQuiz();
+        }
+
+        function renderQuiz() {
+            const body = document.getElementById('quizBody');
+
+            if (quizState.step < QUIZ_QUESTIONS.length) {
+                const q = QUIZ_QUESTIONS[quizState.step];
+                body.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between text-xs font-mono text-cyan-400">
+                            <span>STEP ${quizState.step + 1} / ${QUIZ_QUESTIONS.length}</span>
+                            <div class="flex gap-1.5">
+                                ${QUIZ_QUESTIONS.map((_, i) => `
+                                    <span class="w-8 h-1.5 rounded-full ${i <= quizState.step ? 'bg-cyan-400' : 'bg-slate-800'}"></span>
+                                `).join('')}
+                            </div>
+                        </div>
+                        <h4 class="text-lg sm:text-xl font-black text-white">${q.title}</h4>
+                        <div class="space-y-3 pt-2">
+                            ${q.options.map(opt => `
+                                <button onclick="selectQuizOption('${q.key}', '${opt.value}')" class="w-full text-left p-4 rounded-2xl bg-slate-950/90 hover:bg-slate-900 border border-slate-800 hover:border-cyan-400 transition-all cursor-pointer group">
+                                    <div class="font-extrabold text-white group-hover:text-cyan-300 text-sm sm:text-base">${opt.label}</div>
+                                    <div class="text-xs text-slate-400 mt-1">${opt.desc}</div>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } else {
+                // 점수 계산 알고리즘
+                const { grip, priority, connection } = quizState.answers;
+                const scored = MICE_DATA.map(m => {
+                    let score = 0;
+                    let reasons = [];
+
+                    // 1. 그립 점수
+                    if (grip === 'egg') {
+                        if (m.shellType === 'egg') { score += 50; reasons.push('G304 계란형 쉘 완벽 일치'); }
+                    } else if (grip === 'small') {
+                        if (m.id === 'mchose-l7-pro' || m.id === 'attack-shark-x3-pro' || m.id === 'gclicker-sp199' || m.id === 'attack-shark-r6') {
+                            score += 30;
+                            reasons.push('작고 날렵한 중소형 대칭 쉘');
+                        }
+                    } else {
+                        if (m.shellType === 'symmetric') { score += 20; reasons.push('호불호 없는 대칭형 쉘'); }
+                    }
+
+                    // 2. 최우선 가치 점수
+                    if (priority === 'light') {
+                        if (m.weight <= 40) { score += 40; reasons.push(`${m.weight}g 극단적 초경량`); }
+                        else if (m.weight <= 49) { score += 25; reasons.push(`${m.weight}g 초경량 무게`); }
+                    } else if (priority === 'battery') {
+                        if (m.battery >= 500 || m.hasDock || m.battery === 0) {
+                            score += 40;
+                            reasons.push(m.hasDock ? '충전독/무선충전 편의성' : m.battery === 0 ? '충전 불필요 유선' : `${m.battery}mAh 대용량 배터리`);
+                        }
+                    } else if (priority === 'price_as') {
+                        if (m.domesticAS) { score += 30; reasons.push('국내 정발 AS 지원'); }
+                        if (m.price <= 39900) { score += 25; reasons.push(`${m.priceText} 초가성비`); }
+                    }
+
+                    // 3. 연결 선호 점수
+                    if (connection === 'wireless8k') {
+                        if (m.is8k && m.battery > 0) { score += 25; reasons.push('무선 8000Hz 지원'); }
+                    } else {
+                        score += 15;
+                    }
+
+                    return { mouse: m, score, reasons };
+                }).sort((a, b) => b.score - a.score);
+
+                const top1 = scored[0];
+                const top2 = scored[1];
+
+                body.innerHTML = `
+                    <div class="space-y-5">
+                        <div class="text-center space-y-1">
+                            <span class="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 font-mono text-xs font-extrabold">MATCH COMPLETE</span>
+                            <h4 class="text-xl font-black text-white">당신에게 가장 잘 맞는 베스트 매치!</h4>
+                        </div>
+
+                        <!-- 1순위 추천 -->
+                        <div class="p-5 rounded-2xl bg-gradient-to-br from-cyan-950/50 to-slate-950 border-2 border-cyan-400 shadow-neon-cyan space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-1 rounded-lg bg-cyan-400 text-slate-950 font-black text-xs">BEST #1 추천</span>
+                                <span class="font-mono font-black text-cyan-300 text-base">${top1.mouse.priceText}</span>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-400 font-bold">${top1.mouse.brand}</div>
+                                <div class="text-xl font-black text-white">${top1.mouse.name}</div>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-xs font-mono font-bold text-cyan-300">${top1.mouse.pollingText}</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-xs font-mono font-bold text-emerald-300">${top1.mouse.weight}g</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-xs font-mono font-bold text-purple-300">${top1.mouse.sensor}</span>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed">${top1.mouse.summary}</p>
+                            <div class="text-xs font-bold text-cyan-300">
+                                추천 사유: ${top1.reasons.join(' + ')}
+                            </div>
+                        </div>
+
+                        <!-- 2순위 대안 -->
+                        <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-700 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-bold text-xs">ALTERNATIVE #2 차선책</span>
+                                <span class="font-mono font-bold text-slate-300 text-sm">${top2.mouse.priceText}</span>
+                            </div>
+                            <div class="font-black text-white text-base">${top2.mouse.name} <span class="text-xs font-mono text-slate-400 font-normal">(${top2.mouse.pollingText} / ${top2.mouse.weight}g)</span></div>
+                            <p class="text-xs text-slate-400">${top2.mouse.summary}</p>
+                        </div>
+
+                        <div class="flex gap-3 pt-2">
+                            <button onclick="openQuizModal()" class="flex-1 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 font-bold text-sm cursor-pointer">
+                                다시 테스트하기
+                            </button>
+                            <button onclick="compareQuizWinners('${top1.mouse.id}', '${top2.mouse.id}')" class="flex-1 py-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-black text-sm shadow-neon-cyan cursor-pointer">
+                                #1 vs #2 바로 비교하기
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function compareQuizWinners(id1, id2) {
+            closeQuizModal();
+            state.compareIds = [id1, id2];
+            updateCompareBar();
+            renderGrid();
+            openCompareModal();
+        }
+
+        function toggleTrapBanner() {
+            const banner = document.getElementById('trapBanner');
+            banner.classList.toggle('hidden');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toastBox');
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-2');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+            }, 2600);
+        }
+    </script>
+</body>
+</html>
